@@ -1,0 +1,95 @@
+// SPDX-License-Identifier: Apache-2.0
+//
+// collections::bounded_stack — fixed-capacity LIFO stack backed by a Vec<u64>.
+// Status: Unverified locally (Windows host without Bazel/Rattle); verify via
+// `bazel build //modules/collections/bounded_stack:bounded_stack` in Codespaces or CI.
+
+pub struct BoundedStack {
+    items: Vec<u64>,
+    capacity: usize,
+}
+
+impl BoundedStack {
+    #[total]
+    pub fn new(capacity: usize) -> BoundedStack
+    ensures {
+        result.len() == 0 && result.capacity() == capacity
+    }
+    {
+        BoundedStack {
+            items: Vec::new(),
+            capacity,
+        }
+    }
+
+    #[total]
+    pub fn len(&self) -> usize
+    ensures {
+        result == self.items.len() && result <= self.capacity
+    }
+    {
+        self.items.len()
+    }
+
+    #[total]
+    pub fn capacity(&self) -> usize
+    ensures {
+        result == self.capacity
+    }
+    {
+        self.capacity
+    }
+
+    #[total]
+    pub fn is_empty(&self) -> bool
+    ensures {
+        result == (self.items.len() == 0)
+    }
+    {
+        self.items.len() == 0
+    }
+
+    #[total]
+    pub fn is_full(&self) -> bool
+    ensures {
+        result == (self.items.len() == self.capacity)
+    }
+    {
+        self.items.len() == self.capacity
+    }
+
+    #[total]
+    pub fn push(&mut self, value: u64) -> bool
+    requires {
+        self.items.len() <= self.capacity
+    }
+    ensures {
+        self.items.len() <= self.capacity
+            && (result ==> self.items.len() == old(self.items.len()) + 1)
+            && (!result ==> self.items.len() == old(self.items.len()) && old(self.items.len()) == self.capacity)
+    }
+    {
+        if self.items.len() >= self.capacity {
+            false
+        } else {
+            self.items.push(value);
+            true
+        }
+    }
+
+    #[total]
+    pub fn pop(&mut self) -> Option<u64>
+    requires {
+        self.items.len() <= self.capacity
+    }
+    ensures {
+        self.items.len() <= self.capacity
+            && match result {
+                Some(_) => old(self.items.len()) > 0 && self.items.len() == old(self.items.len()) - 1,
+                None => old(self.items.len()) == 0 && self.items.len() == 0,
+            }
+    }
+    {
+        self.items.pop()
+    }
+}

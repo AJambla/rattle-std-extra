@@ -1,0 +1,53 @@
+// SPDX-License-Identifier: Apache-2.0
+//
+// bits::align_up — power-of-two checks and alignment helpers for u64.
+// Status: Unverified locally (Windows host without Bazel/Rattle); verify via
+// `bazel build //modules/bits/align_up:align_up` in Codespaces or CI.
+
+const U64_MAX: u64 = 18446744073709551615;
+
+#[total]
+pub fn is_power_of_two(x: u64) -> bool
+ensures {
+    result == (x > 0 && (x & (x - 1)) == 0)
+}
+{
+    x > 0 && (x & (x - 1)) == 0
+}
+
+#[total]
+pub fn align_down(value: u64, align: u64) -> u64
+requires {
+    align > 0 && (align & (align - 1)) == 0
+}
+ensures {
+    result <= value
+        && result % align == 0
+        && value - result < align
+}
+{
+    value & !(align - 1)
+}
+
+#[total]
+pub fn align_up(value: u64, align: u64) -> Option<u64>
+requires {
+    align > 0 && (align & (align - 1)) == 0
+}
+ensures {
+    match result {
+        Some(aligned) =>
+            aligned >= value
+                && aligned % align == 0
+                && aligned - value < align,
+        None => value > U64_MAX - (align - 1),
+    }
+}
+{
+    let mask = align - 1;
+    if value > U64_MAX - mask {
+        None
+    } else {
+        Some((value + mask) & !mask)
+    }
+}

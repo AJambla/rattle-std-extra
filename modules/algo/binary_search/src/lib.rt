@@ -1,0 +1,33 @@
+// SPDX-License-Identifier: Apache-2.0
+//
+// algo::binary_search — overflow-safe binary search on a sorted u64 slice.
+// Status: Unverified locally (Windows host without Bazel/Rattle); verify via
+// `bazel build //modules/algo/binary_search:binary_search` in Codespaces or CI.
+
+#[total]
+pub fn binary_search(slice: &[u64], target: u64) -> Option<usize>
+requires {
+    forall i: usize, j: usize. i < j && j < slice.len() ==> slice[i] <= slice[j]
+}
+ensures {
+    match result {
+        Some(idx) => idx < slice.len() && slice[idx] == target,
+        None => forall i: usize. i < slice.len() ==> slice[i] != target,
+    }
+}
+{
+    let mut lo: usize = 0;
+    let mut hi: usize = slice.len();
+    while lo < hi {
+        // Use lo + (hi - lo) / 2 to avoid midpoint overflow.
+        let mid = lo + (hi - lo) / 2;
+        if slice[mid] < target {
+            lo = mid + 1;
+        } else if slice[mid] > target {
+            hi = mid;
+        } else {
+            return Some(mid);
+        }
+    }
+    None
+}

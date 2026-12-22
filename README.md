@@ -23,6 +23,10 @@ A community-maintained collection of small, reusable, formally verified **Rattle
 | Module | Domain | Status | Summary |
 | :--- | :--- | :--- | :--- |
 | [`checked_math`](modules/math/checked_math/README.md) | `math` | `pending-ci` | Overflow-checked `u64` add, sub, mul with exact `Some`/`None` contracts |
+| [`gcd`](modules/math/gcd/README.md) | `math` | `pending-ci` | Iterative Euclidean `gcd` and overflow-safe `lcm` for `u64` |
+| [`align_up`](modules/bits/align_up/README.md) | `bits` | `pending-ci` | Power-of-two predicate and overflow-safe `align_down` / `align_up` |
+| [`binary_search`](modules/algo/binary_search/README.md) | `algo` | `pending-ci` | Overflow-safe binary search on sorted `&[u64]` slices |
+| [`bounded_stack`](modules/collections/bounded_stack/README.md) | `collections` | `pending-ci` | Fixed-capacity LIFO stack preserving `len <= capacity` |
 
 ## Contributing (Humans & AI Agents)
 

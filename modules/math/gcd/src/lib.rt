@@ -1,0 +1,49 @@
+// SPDX-License-Identifier: Apache-2.0
+//
+// math::gcd — Euclidean greatest common divisor and checked least common multiple for u64.
+// Status: Unverified locally (Windows host without Bazel/Rattle); verify via
+// `bazel build //modules/math/gcd:gcd` in Codespaces or CI.
+
+const U64_MAX: u64 = 18446744073709551615;
+
+#[total]
+pub fn gcd(a: u64, b: u64) -> u64
+ensures {
+    (a == 0 && b == 0) ==> result == 0,
+    (a > 0 || b > 0) ==> result > 0,
+    (result > 0) ==> (a % result == 0 && b % result == 0),
+}
+{
+    let mut x = a;
+    let mut y = b;
+    while y != 0 {
+        let r = x % y;
+        x = y;
+        y = r;
+    }
+    x
+}
+
+#[total]
+pub fn lcm(a: u64, b: u64) -> Option<u64>
+ensures {
+    match result {
+        Some(m) =>
+            (a == 0 || b == 0) ==> m == 0
+                && (a > 0 && b > 0) ==> (m % a == 0 && m % b == 0),
+        None => a > 0 && b > 0 && (a / gcd(a, b)) > U64_MAX / b,
+    }
+}
+{
+    if a == 0 || b == 0 {
+        Some(0)
+    } else {
+        let g = gcd(a, b);
+        let q = a / g;
+        if q > U64_MAX / b {
+            None
+        } else {
+            Some(q * b)
+        }
+    }
+}
