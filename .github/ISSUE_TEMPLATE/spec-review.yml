@@ -1,0 +1,22 @@
+name: Spec Review / Contract Bug
+description: Report a weakened, vacuous, or incorrect `requires` / `ensures` contract.
+labels: ["spec-review"]
+body:
+  - type: input
+    id: module_path
+    attributes:
+      label: Module Path
+      placeholder: e.g. modules/math/checked_math/src/lib.rt
+    validations:
+      required: true
+  - type: textarea
+    id: issue
+    attributes:
+      label: What Is Wrong With the Contract?
+      description: Describe the missing edge case, counterexample, weakened `ensures`, or vacuous `requires`.
+    validations:
+      required: true
+  - type: textarea
+    id: proposed_fix
+    attributes:
+      label: Suggested Contract Fix (optional)

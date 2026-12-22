@@ -1,0 +1,15 @@
+{
+  "name": "rattle-std-extra (x86-64 Linux + Bazel)",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "."
+  },
+  "postCreateCommand": "bazel --version",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "BazelBuild.vscode-bazel"
+      ]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+module(
+    name = "rattle_std_extra",
+    version = "0.1.0",
+)
+
+# Upstream Rattle dependency (bzlmod), pinned to a real commit SHA.
+bazel_dep(name = "rattle", version = "0.0.0")
+
+git_override(
+    module_name = "rattle",
+    remote = "https://github.com/anthropics/rattle.git",
+    commit = "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+)

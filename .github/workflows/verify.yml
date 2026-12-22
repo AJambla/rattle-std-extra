@@ -1,0 +1,37 @@
+name: Verify Rattle Modules
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check pinned Rattle commit SHA
+        run: |
+          if grep -q "REPLACE_WITH_RATTLE_COMMIT_SHA" MODULE.bazel; then
+            echo "::error::Pin a real anthropics/rattle commit SHA in MODULE.bazel before running proof verification."
+            exit 1
+          fi
+
+      - name: Install Bazelisk as bazel
+        run: |
+          curl -fsSL "https://github.com/bazelbuild/bazelisk/releases/download/v1.25.0/bazelisk-linux-amd64" \
+            -o /usr/local/bin/bazel
+          chmod +x /usr/local/bin/bazel
+          bazel --version
+
+      - name: Cache Bazel outputs
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/bazel
+          key: bazel-${{ runner.os }}-${{ hashFiles('MODULE.bazel', '**/BUILD.bazel') }}
+          restore-keys: |
+            bazel-${{ runner.os }}-
+
+      - name: Build & discharge AnTT proofs
+        run: bazel build //...

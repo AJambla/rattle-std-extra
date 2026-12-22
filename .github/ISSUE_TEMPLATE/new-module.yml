@@ -1,0 +1,47 @@
+name: New Verified Module
+description: Propose a small, self-contained verified Rattle module (1 PR = 1 module).
+labels: ["module-proposal"]
+body:
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Domain
+      options:
+        - math
+        - bits
+        - slice
+        - algo
+        - collections
+        - bytes
+    validations:
+      required: true
+  - type: input
+    id: module_name
+    attributes:
+      label: Module Name (snake_case)
+      placeholder: e.g. checked_math
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: What It Does
+      description: One or two sentences describing the utility and why it belongs outside `@rattle//library/std`.
+    validations:
+      required: true
+  - type: textarea
+    id: contract
+    attributes:
+      label: Proposed Contract Sketch (`requires` / `ensures`)
+      description: List preconditions, guaranteed postconditions, and key edge cases (0, 1, empty, MIN/MAX).
+    validations:
+      required: true
+  - type: checkboxes
+    id: overlap
+    attributes:
+      label: Overlap Check
+      options:
+        - label: Not already in `@rattle//library/std`.
+          required: true
+        - label: Not on the Non-Goals list in `Project-Docs/PRD.md`.
+          required: true
