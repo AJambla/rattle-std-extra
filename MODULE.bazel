@@ -3,11 +3,12 @@ module(
     version = "0.1.0",
 )
 
-# Upstream Rattle dependency (bzlmod), pinned to a real commit SHA.
+# Pinned upstream commit: https://github.com/anthropics/rattle/commit/3237c1496bb7566637d2bacf51c67d8c984d4e56
+# Uses local_path_override because rattle/MODULE.bazel sits inside a subdirectory
+# alongside sibling antt/ and x86-model/ directories that its repo rules follow.
 bazel_dep(name = "rattle", version = "0.0.0")
 
-git_override(
+local_path_override(
     module_name = "rattle",
-    remote = "https://github.com/anthropics/rattle.git",
-    commit = "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    path = ".rattle-upstream/rattle",
 )

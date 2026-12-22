@@ -11,12 +11,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Check pinned Rattle commit SHA
-        run: |
-          if grep -q "REPLACE_WITH_RATTLE_COMMIT_SHA" MODULE.bazel; then
-            echo "::error::Pin a real anthropics/rattle commit SHA in MODULE.bazel before running proof verification."
-            exit 1
-          fi
+      - name: Checkout pinned anthropics/rattle (keeps sibling antt/ and x86-model/)
+        uses: actions/checkout@v4
+        with:
+          repository: anthropics/rattle
+          ref: 3237c1496bb7566637d2bacf51c67d8c984d4e56
+          path: .rattle-upstream
 
       - name: Install Bazelisk as bazel
         run: |

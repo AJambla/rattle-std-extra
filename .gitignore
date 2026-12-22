@@ -1,5 +1,6 @@
-# Bazel outputs
+# Bazel outputs & upstream checkout
 /bazel-*
+/.rattle-upstream
 
 # OS / editor
 .DS_Store
