@@ -72,9 +72,9 @@ bazel build //modules/<domain>/<name>:<name>
 ```python
 load("@rattle//bazel:rules.bzl", "rattle_library")
 
+# Rattle auto-discovers src/, specs/, and proofs/ in this package directory.
 rattle_library(
     name = "<name>",
-    srcs = ["src/lib.rt"],
     deps = [
         "@rattle//library/std",
     ],

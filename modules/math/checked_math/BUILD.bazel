@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: Apache-2.0
+
+load("@rattle//bazel:rules.bzl", "rattle_library")
+
+# Rattle auto-discovers src/, specs/, and proofs/ in this package directory.
+rattle_library(
+    name = "checked_math",
+    deps = [
+        "@rattle//library/std",
+    ],
+)

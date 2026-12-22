@@ -22,7 +22,7 @@ A community-maintained collection of small, reusable, formally verified **Rattle
 
 | Module | Domain | Status | Summary |
 | :--- | :--- | :--- | :--- |
-| *(Phase 1 — coming next)* | — | — | First 5 seed modules listed in [ROADMAP.md](Project-Docs/ROADMAP.md) |
+| [`checked_math`](modules/math/checked_math/README.md) | `math` | `pending-ci` | Overflow-checked `u64` add, sub, mul with exact `Some`/`None` contracts |
 
 ## Contributing (Humans & AI Agents)
 

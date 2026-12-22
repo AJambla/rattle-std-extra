@@ -1,0 +1,57 @@
+// SPDX-License-Identifier: Apache-2.0
+//
+// math::checked_math — overflow-checked u64 arithmetic with exact contracts.
+// Status: Unverified locally (Windows host without Bazel/Rattle); verify via
+// `bazel build //modules/math/checked_math:checked_math` in Codespaces or CI.
+
+const U64_MAX: u64 = 18446744073709551615;
+
+#[total]
+pub fn checked_add(a: u64, b: u64) -> Option<u64>
+ensures {
+    match result {
+        Some(s) => a + b <= U64_MAX && s == a + b,
+        None => a + b > U64_MAX,
+    }
+}
+{
+    if a > U64_MAX - b {
+        None
+    } else {
+        Some(a + b)
+    }
+}
+
+#[total]
+pub fn checked_sub(a: u64, b: u64) -> Option<u64>
+ensures {
+    match result {
+        Some(d) => a >= b && d == a - b,
+        None => a < b,
+    }
+}
+{
+    if a < b {
+        None
+    } else {
+        Some(a - b)
+    }
+}
+
+#[total]
+pub fn checked_mul(a: u64, b: u64) -> Option<u64>
+ensures {
+    match result {
+        Some(p) => a * b <= U64_MAX && p == a * b,
+        None => a * b > U64_MAX,
+    }
+}
+{
+    if a == 0 {
+        Some(0)
+    } else if b > U64_MAX / a {
+        None
+    } else {
+        Some(a * b)
+    }
+}
