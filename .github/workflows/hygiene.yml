@@ -1,0 +1,30 @@
+name: Repo Hygiene & Spec Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check module layout, SPDX, index, and anti-cheat rules
+        run: python3 .github/scripts/check_repo.py
+
+      - name: Flag modified requires/ensures lines (PR spec review)
+        if: github.event_name == 'pull_request'
+        run: |
+          CHANGED=$(git diff "origin/${{ github.base_ref }}...HEAD" -- 'modules/**/*.rt' | grep -E '^[+-].*\b(requires|ensures)\b' || true)
+          if [ -n "$CHANGED" ]; then
+            echo "::warning::This PR modifies requires/ensures contract lines — maintainer spec review required."
+            echo "$CHANGED"
+          fi
